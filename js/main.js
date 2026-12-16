@@ -4,7 +4,6 @@
   function store(k){try{return localStorage.getItem(k)}catch(e){return null}}
   function put(k,v){try{localStorage.setItem(k,v)}catch(e){}}
   var S=SITE,L=S.labels,SEC=S.sections;
-  var tones=['a','b','c'];
 
   /* Toast */
   var toastEl=$('toast'),toastT=null;
@@ -13,7 +12,7 @@
   /* Section heading */
   function head(sec,key,link){
     var cfg=SEC[key]||{},h=el('div','section-head'),left=el('div');
-    left.appendChild(el('h2',null,cfg.title||key));
+    left.appendChild(el('h1',null,cfg.title||key));
     if(cfg.sub)left.appendChild(el('p','section-sub',cfg.sub));
     h.appendChild(left);
     if(link)h.appendChild(link);
@@ -47,12 +46,12 @@
   (S.about.length>1?S.about.slice(1):S.about).forEach(function(t){ab.appendChild(el('p',null,t))});
   about.appendChild(ab);
   if((S.facts||[]).length){
-    about.appendChild(el('h3','about-h','Quick facts'));
+    about.appendChild(el('h2','about-h','Quick facts'));
     var fg=el('div','facts');
     S.facts.forEach(function(f){var d=el('div','stat');d.appendChild(el('small',null,f.label));d.appendChild(el('b',null,f.value));fg.appendChild(d)});
     about.appendChild(fg);
   }
-  about.appendChild(el('h3','about-h','Skills'));
+  about.appendChild(el('h2','about-h','Skills'));
   var sg=el('div','skill-groups');
   (S.skills||[]).forEach(function(g){
     if(typeof g==='string')g={title:'',items:[g]};
@@ -62,7 +61,7 @@
     box.appendChild(ch);sg.appendChild(box);
   });
   about.appendChild(sg);
-  about.appendChild(el('h3','about-h','Find me on'));
+  about.appendChild(el('h2','about-h','Find me on'));
   var al=el('div','chips');(S.links||[]).forEach(function(l){al.appendChild(linkChip(l))});
   about.appendChild(al);
 
@@ -73,7 +72,7 @@
     var d=el('article','game'),top=el('div','game-top');
     if(g.year)top.appendChild(el('span','game-year mono',g.year));
     d.appendChild(top);
-    d.appendChild(el('h3',null,g.name));
+    d.appendChild(el('h2',null,g.name));
     if(g.by)d.appendChild(el('span','game-by',g.by));
     if(g.about)d.appendChild(el('p','game-about',g.about));
     d.appendChild(el('p','game-take',g.desc));
@@ -86,7 +85,7 @@
   var pg=el('div','grid-2');
   S.projects.forEach(function(p,i){
     var c=el('article','card'+(p.wide?' wide top-a':''));
-    c.appendChild(el('h3',null,p.name));c.appendChild(el('p',null,p.desc));
+    c.appendChild(el('h2',null,p.name));c.appendChild(el('p',null,p.desc));
     if((p.features||[]).length){
       var pf=el('div','proj-feats');
       p.features.forEach(function(g){
@@ -129,7 +128,7 @@
     }
     var sgr=el('div','grid-3 spec-grid');
     (V.groups||[]).forEach(function(grp,i){
-      var c=el('div','card');c.appendChild(el('h3',null,grp.title));
+      var c=el('div','card');c.appendChild(el('h2',null,grp.title));
       var ul=el('ul','specs');(grp.items||[]).forEach(function(it){ul.appendChild(el('li',null,it))});
       c.appendChild(ul);sgr.appendChild(c);
     });
@@ -154,7 +153,7 @@
     var body=el('div','legal');
     if(S.legalUpdated)body.appendChild(el('p','legal-date','Last updated: '+S.legalUpdated));
     list.forEach(function(part){
-      body.appendChild(el('h3',null,part.h));
+      body.appendChild(el('h2',null,part.h));
       var ul=null;
       (part.p||[]).forEach(function(t){
         if(t.indexOf('- ')===0){if(!ul){ul=el('ul');body.appendChild(ul)}ul.appendChild(el('li',null,t.slice(2)))}
@@ -218,11 +217,14 @@
   Array.prototype.forEach.call(document.querySelectorAll('.copy-discord'),function(b){b.addEventListener('click',copyDiscord);if(b.tagName!=='BUTTON')b.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();copyDiscord()}})});
 
   /* Clock */
-  var ck=$('clock'),last='';
+  var ck=$('clock'),last='',zoneEl=$('zone');
   function tick(){
     try{
       var t=new Date().toLocaleTimeString('en-GB',{timeZone:S.timeZone,hour:'2-digit',minute:'2-digit',second:'2-digit'});
       if(t!==last){ck.textContent=t;last=t}
+      /* GMT in winter, BST in summer */
+      var z=new Intl.DateTimeFormat('en-GB',{timeZone:S.timeZone,timeZoneName:'long'}).formatToParts(new Date()).filter(function(p){return p.type==='timeZoneName'})[0];
+      if(z&&zoneEl.textContent!==z.value)zoneEl.textContent=z.value;
     }catch(e){}
   }
   tick();setInterval(tick,1000);
@@ -368,14 +370,27 @@
   var stopRot=function(){clearInterval(timer);timer=null};
   startRot();document.addEventListener('visibilitychange',function(){if(document.hidden)stopRot();else{renderStatus();startRot()}});
 
-  /* Weather */
-  var W=S.weather,CACHE_MS=(W.cacheMinutes||30)*60000;
-  var STORE_KEY='weather:'+W.city+':'+(W.country||'')+':'+W.units,GEO_KEY='geo:'+W.city+':'+(W.country||'');
+  /* Weather, tries Open-Meteo first, then MET Norway */
+  var W=S.weather,CACHE_MS=(W.cacheMinutes||30)*60000,STALE_MS=3*3600000;
+  var STORE_KEY='weather2:'+W.city+':'+W.units;
   var tempEl=$('temp'),lineEl=$('wline'),wBox=$('weatherBox');
   function wmo(c){
     if(c===0)return 'Clear';if(c===1)return 'Mainly clear';if(c===2)return 'Partly cloudy';if(c===3)return 'Overcast';
     if(c===45||c===48)return 'Fog';if(c>=51&&c<=57)return 'Drizzle';if(c>=61&&c<=67)return 'Rain';if(c>=71&&c<=77)return 'Snow';
     if(c>=80&&c<=82)return 'Rain showers';if(c>=85&&c<=86)return 'Snow showers';if(c>=95)return 'Thunderstorm';return 'Unknown';
+  }
+  function metText(s){
+    s=String(s||'');
+    if(s.indexOf('thunder')>=0)return 'Thunderstorm';
+    if(s.indexOf('sleet')>=0)return 'Sleet';
+    if(s.indexOf('snow')>=0)return s.indexOf('showers')>=0?'Snow showers':'Snow';
+    if(s.indexOf('rain')>=0)return s.indexOf('showers')>=0?'Rain showers':s.indexOf('light')===0?'Light rain':s.indexOf('heavy')===0?'Heavy rain':'Rain';
+    if(s.indexOf('fog')===0)return 'Fog';
+    if(s.indexOf('partlycloudy')===0)return 'Partly cloudy';
+    if(s.indexOf('cloudy')===0)return 'Overcast';
+    if(s.indexOf('fair')===0)return 'Mainly clear';
+    if(s.indexOf('clearsky')===0)return 'Clear';
+    return '';
   }
   function ft(v){return Math.round(v)+'°'+(W.units==='fahrenheit'?'F':'C')}
   function readJ(key){try{var r=localStorage.getItem(key);return r?JSON.parse(r):null}catch(e){return null}}
@@ -383,41 +398,45 @@
     var ctrl=new AbortController(),to=setTimeout(function(){ctrl.abort()},ms||8000);
     return fetch(url,{signal:ctrl.signal}).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).finally(function(){clearTimeout(to)});
   }
-  function geocode(){
-    var g=readJ(GEO_KEY);if(g&&g.lat&&g.lon)return Promise.resolve(g);
-    return fetchJSON('https://geocoding-api.open-meteo.com/v1/search?count=1&language=en&format=json&name='+encodeURIComponent(W.city)+(W.country?'&countryCode='+encodeURIComponent(W.country):'')).then(function(j){
-      var r=j&&j.results&&j.results[0];if(!r)throw new Error('No geocode result');
-      var g={lat:r.latitude,lon:r.longitude};put(GEO_KEY,JSON.stringify(g));return g;
+  function openMeteo(){
+    return fetchJSON('https://api.open-meteo.com/v1/forecast?latitude='+W.lat+'&longitude='+W.lon+'&current=temperature_2m,weather_code&daily=temperature_2m_min,temperature_2m_max&timezone=auto&temperature_unit='+encodeURIComponent(W.units||'celsius')).then(function(j){
+      var c=j&&j.current||{},d=j&&j.daily||{},lo=(d.temperature_2m_min||[])[0],hi=(d.temperature_2m_max||[])[0];
+      if(typeof c.temperature_2m!=='number')throw new Error('Bad weather data');
+      var line=wmo(c.weather_code);
+      if(typeof lo==='number'&&typeof hi==='number')line+=', '+Math.round(lo)+'° to '+Math.round(hi)+'°';
+      return {temp:c.temperature_2m,line:line};
     });
   }
-  function fetchWeather(lat,lon){
-    return fetchJSON('https://api.open-meteo.com/v1/forecast?latitude='+lat+'&longitude='+lon+'&current=temperature_2m,weather_code&daily=temperature_2m_min,temperature_2m_max&timezone=auto&temperature_unit='+encodeURIComponent(W.units||'celsius')).then(function(j){
-      var c=j&&j.current||{},d=j&&j.daily||{};
-      if(typeof c.temperature_2m!=='number')throw new Error('Bad weather payload');
-      return {temp:c.temperature_2m,code:typeof c.weather_code==='number'?c.weather_code:0,min:d.temperature_2m_min&&d.temperature_2m_min[0],max:d.temperature_2m_max&&d.temperature_2m_max[0]};
+  function metNorway(){
+    return fetchJSON('https://api.met.no/weatherapi/locationforecast/2.0/compact?lat='+W.lat+'&lon='+W.lon).then(function(j){
+      var list=j.properties.timeseries,now=Date.now(),cur=list[0];
+      list.forEach(function(x){if(Date.parse(x.time)<=now)cur=x});
+      var t=cur.data.instant.details.air_temperature,nx=cur.data.next_1_hours||cur.data.next_6_hours;
+      if(typeof t!=='number')throw new Error('Bad weather data');
+      return {temp:W.units==='fahrenheit'?t*9/5+32:t,line:metText(nx&&nx.summary.symbol_code)};
     });
   }
-  function render(d){
-    tempEl.textContent=ft(d.temp);
-    var line=wmo(d.code);
-    if(typeof d.min==='number'&&typeof d.max==='number')line+=', '+Math.round(d.min)+'° to '+Math.round(d.max)+'°';
-    lineEl.textContent=line;tempEl.classList.remove('loading');
-  }
+  function render(d){tempEl.textContent=ft(d.temp);lineEl.textContent=d.line}
   var busy=false;
   function refresh(force){
-    if(busy)return;busy=true;
-    var c=readJ(STORE_KEY);
-    if(!force&&c&&c.ts&&(Date.now()-c.ts)<CACHE_MS){render(c.data);busy=false;return}
-    if(c&&c.data)render(c.data);
-    tempEl.classList.add('loading');if(!tempEl.textContent)tempEl.textContent='--';
-    geocode().then(function(g){return fetchWeather(g.lat,g.lon)})
-      .then(function(d){put(STORE_KEY,JSON.stringify({ts:Date.now(),data:d}));render(d);if(force)toast('Weather refreshed')})
-      .catch(function(){var c=readJ(STORE_KEY);if(c&&c.data)render(c.data);else{tempEl.textContent=W.fallbackTemp;lineEl.textContent=W.fallbackLine;tempEl.classList.remove('loading')}})
-      .finally(function(){busy=false});
+    if(busy)return;
+    var c=readJ(STORE_KEY),age=c&&c.data&&c.ts?Date.now()-c.ts:Infinity;
+    if(age<STALE_MS)render(c.data);
+    if(force&&age<60000){toast('Weather is up to date');return}
+    if(!force&&age<CACHE_MS)return;
+    busy=true;tempEl.classList.add('loading');
+    if(!tempEl.textContent){tempEl.textContent='--';lineEl.textContent='Checking weather'}
+    openMeteo().catch(metNorway).then(function(d){
+      put(STORE_KEY,JSON.stringify({ts:Date.now(),data:d}));render(d);if(force)toast('Weather refreshed');
+    }).catch(function(){
+      if(age>=STALE_MS){tempEl.textContent='--';lineEl.textContent='Weather unavailable'}
+      if(force)toast('Couldn’t refresh the weather');
+    }).finally(function(){busy=false;tempEl.classList.remove('loading')});
   }
   wBox.addEventListener('click',function(){refresh(true)});
   wBox.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();refresh(true)}});
-  document.addEventListener('visibilitychange',function(){if(!document.hidden){var c=readJ(STORE_KEY);if(!c||(Date.now()-c.ts)>=CACHE_MS)refresh(false)}});
+  document.addEventListener('visibilitychange',function(){if(!document.hidden)refresh(false)});
+  setInterval(function(){if(!document.hidden)refresh(false)},300000);
   refresh(false);
 
   pollPresence();connectLive();setInterval(pollPresence,20000);
@@ -440,7 +459,7 @@
     var icoVol='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3z"/><path d="M16 8.5a4 4 0 0 1 0 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
     var icoMute='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3z"/><path d="M15 9.5l5 5m0-5l-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
 
-    /* button in the footer */
+    /* button in the nav */
     var mWrap=el('div','music');
     var mBtn=el('button','music-btn');mBtn.type='button';mBtn.setAttribute('aria-haspopup','true');mBtn.setAttribute('aria-expanded','false');
     mBtn.appendChild(el('span','m-text','Music'));
@@ -489,6 +508,7 @@
 
     audio.addEventListener('play',function(){mUI(true);put('music:on','1')});
     audio.addEventListener('pause',function(){mUI(false)});
+    audio.addEventListener('error',function(){if(!audio.paused)toast('Couldn’t play that song');mUI(false)});
     audio.addEventListener('loadedmetadata',function(){if(isFinite(audio.duration)){seek.disabled=false;tDur.textContent=fmt(audio.duration)}});
     var seeking=false;
     audio.addEventListener('timeupdate',function(){
@@ -534,9 +554,13 @@
     /* try to autoplay, and if the browser blocks it, start on the first click or key */
     if(M.autoplay!==false&&!mutedByUser){
       mStart();
-      var arm=function(){if(audio.paused)mStart();if(!audio.paused){document.removeEventListener('pointerdown',arm);document.removeEventListener('keydown',arm)}};
-      document.addEventListener('pointerdown',arm);
-      document.addEventListener('keydown',arm);
+      /* click works on phones too, pointerdown doesn't */
+      var arm=function(e){if(mPop.contains(e.target))return;if(audio.paused)mStart()};
+      var disarm=function(){document.removeEventListener('click',arm,true);document.removeEventListener('keydown',arm,true)};
+      document.addEventListener('click',arm,true);
+      document.addEventListener('keydown',arm,true);
+      audio.addEventListener('playing',disarm);
+      mPop.addEventListener('click',disarm);
     }
   }
 

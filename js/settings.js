@@ -30,7 +30,6 @@ window.SITE = {
     autoplay: true
   },
 
-  discordName: "xCh4rL0ttEx",
   discordCopy: "xcharl0ttex",
   discordUrl: "https://discord.com/users/1301679891724501004",
   /* used for live Discord status (Lanyard), join discord.gg/lanyard to turn it on */
@@ -127,15 +126,13 @@ window.SITE = {
   },
 
   timeZone: "Europe/London",
-  timeLabel: "My time (UK)",
 
   weather: {
     city: "Sheffield",
-    country: "GB",
+    lat: 53.383,
+    lon: -1.4659,
     units: "celsius",
-    cacheMinutes: 30,
-    fallbackTemp: "7°C",
-    fallbackLine: "Clear tonight"
+    cacheMinutes: 30
   },
 
   labels: {
@@ -256,15 +253,15 @@ window.SITE = {
     ]},
     { h: "What gets saved on your device", p: [
       "A few small settings are saved in your own browser (local storage) so the site remembers them next time. They never leave your device and I can’t see them:",
-      "- A copy of the Sheffield weather and its map location, kept for 30 minutes so the weather tile loads faster",
+      "- A copy of the Sheffield weather, kept for a short time so the weather tile loads faster",
       "- Whether the background music is on or off, and its volume",
       "You can clear these at any time by clearing this site’s data in your browser settings."
     ]},
     { h: "Other services the site loads from", p: [
       "To work, your browser fetches a few things from other companies. Like any website, they receive your IP address and basic browser details when that happens, and they handle it under their own privacy policies:",
       "- Google Fonts, for the fonts",
-      "- ImageKit, which hosts the profile picture and icons",
-      "- Open-Meteo, for the Sheffield weather (only Sheffield is looked up, never your location)",
+      "- ImageKit, which hosts the profile picture, icons and music",
+      "- Open-Meteo, or MET Norway as a backup, for the Sheffield weather (only Sheffield is looked up, never your location)",
       "- Lanyard, which shows my live Discord status",
       "- GitHub Pages, which hosts this site",
       "Links to Discord, Sentinel-Database and other sites take you to those sites, and their own policies apply there."
@@ -281,7 +278,7 @@ window.SITE = {
       "This is my personal website. By using it you agree to these terms. If you don’t agree, please don’t use the site."
     ]},
     { h: "My content", p: [
-      "The writing, layout and images on this site are mine unless stated otherwise. You’re welcome to link to any page, but please don’t copy, reupload or pass off my content, profile picture or projects as your own without asking first."
+      "The writing, layout and images on this site are mine unless stated otherwise. Music, cover art and game names belong to their owners. You’re welcome to link to any page, but please don’t copy, reupload or pass off my content, profile picture or projects as your own without asking first."
     ]},
     { h: "Projects and other sites", p: [
       "Sentinel-Database, Sentinel Systems and any other projects linked from here have their own rules and terms, which apply when you use them. I’m not responsible for the content or availability of external sites."
@@ -294,7 +291,6 @@ window.SITE = {
     ]}
   ],
 
-  neuroTitle: "Neurodivergence",
   neuro: [
     "I’m AuDHD, autism and ADHD, sharing the same head and constantly arguing about it. The hyperfixations are the loudest part. When something grabs me it grabs me fully, and suddenly it’s four in the morning and I’ve rebuilt the same script six times and it’s still not right.",
     "The hardest part isn’t the hyperfocus, though. It’s people. When I talk to someone and I click with them, I latch on. It’s not a conscious thing, it just happens. We talk every day for weeks, months, and they become part of the routine. A person I check in with. A constant.",
@@ -303,7 +299,6 @@ window.SITE = {
     "The thing I want people to understand is that I don’t do it on purpose. I’m not clingy because I’m needy, I’m clingy because attachment is either zero or one hundred for me and there is no in-between. If you become a person I trust, you become a permanent fixture. So when a fixture disappears without a word, it doesn’t just sting. It destabilises me."
   ],
 
-  pastTitle: "Past life",
   past: [
     "My childhood was not calm. I was a chaotic kid in a chaotic house, and by the time I was a teenager I’d already decided the rules didn’t apply to me. I was in and out of trouble constantly, fights at school, fights outside of it, people around me who thought I was fun to be around for exactly that reason.",
     "It escalated. I’m not going to pretend it didn’t. By the time it caught up with me properly I had a criminal record that is not small, and I’m not going to dress it up as a phase.",

@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://ik.imagekit.io" crossorigin>
 <link rel="preconnect" href="https://api.open-meteo.com" crossorigin>
-<link rel="preconnect" href="https://geocoding-api.open-meteo.com" crossorigin>
+<link rel="preconnect" href="https://api.lanyard.rest" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Unbounded:wght@500;600;700;800&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 </head>
@@ -59,13 +59,13 @@
       <div class="hero-actions">
         <a href="#projects" class="btn btn-primary">See projects</a>
         <a href="#" id="heroDiscord" class="btn btn-outline" target="_blank" rel="noopener">Get in touch</a>
-        <div class="now" id="pill" aria-label="What I'm doing right now"><span class="now-top"><span class="now-label" id="statLabel"></span><span class="now-hint" id="statHint"></span></span><span id="stat"></span></div>
+        <div class="now" id="pill" role="group" aria-label="What I'm doing right now"><span class="now-top"><span class="now-label" id="statLabel"></span><span class="now-hint" id="statHint"></span></span><span id="stat"></span></div>
       </div>
-      <dl class="hero-metrics" aria-label="Snapshot">
-        <div><dt>Local time</dt><dd><span id="clock" class="mono">--:--:--</span><small class="clock-sub">Greenwich Mean Time</small></dd></div>
-        <div id="weatherBox" role="button" tabindex="0" aria-label="Weather, click to refresh"><dt id="lWeather"></dt><dd><span id="temp"></span><small id="wline"></small></dd></div>
-        <div class="copyable copy-discord" role="button" tabindex="0" aria-label="Copy Discord username"><dt>Discord</dt><dd><span class="mono" id="dname"></span><small id="dcLine" class="dc-line">Checking status</small></dd></div>
-      </dl>
+      <div class="hero-metrics">
+        <div><span class="m-label">Local time</span><div class="m-value"><span id="clock" class="mono">--:--:--</span><small id="zone"></small></div></div>
+        <div id="weatherBox" role="button" tabindex="0" title="Click to refresh"><span class="m-label" id="lWeather"></span><div class="m-value"><span id="temp"></span><small id="wline"></small></div></div>
+        <div class="copyable copy-discord" role="button" tabindex="0" title="Click to copy"><span class="m-label">Discord</span><div class="m-value"><span class="mono" id="dname"></span><small id="dcLine" class="dc-line">Checking status</small></div></div>
+      </div>
     </div>
 
     <div class="hero-visual">
