@@ -1,0 +1,2 @@
+# publish this folder too, Discord needs it
+include: [".well-known"]
