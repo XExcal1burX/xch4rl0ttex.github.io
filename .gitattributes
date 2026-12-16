@@ -1,0 +1,4 @@
+# languages GitHub should count
+*.html linguist-detectable
+*.css linguist-detectable
+*.js linguist-detectable

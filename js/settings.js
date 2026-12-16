@@ -1,0 +1,315 @@
+/* Site settings, edit text here */
+window.SITE = {
+
+  tabTitle: "xCh4rL0ttEx",
+
+  name: "xCh4rL0ttEx",
+  tagline: ["MCBE Script Developer", "CEO of Sentinel Systems", "Gamer girl", "Alt girl"],
+  /* highlighted tagline item (0 = first, -1 = none) */
+  taglineHighlight: 1,
+
+  avatarUrl: "https://ik.imagekit.io/sentineldb/mcbe-media/xCh4rL0ttExs_PfP.png?updatedAt=1793220764295",
+
+  /* background music, opened from the Music button */
+  music: {
+    /* songs play in this order */
+    tracks: [
+      {
+        title: "Still - You'll Never Get to Heaven",
+        url: "https://ik.imagekit.io/sentineldb/audio-media/Still%20-%20You'll%20Never%20Get%20to%20Heaven.mp3?updatedAt=1797371159766",
+        cover: "images/still-cover.jpg"
+      },
+      {
+        title: "Raingen - Get Away (Slowed)",
+        url: "https://ik.imagekit.io/sentineldb/audio-media/Raingen%20-%20Get%20Away%20(Slowed).mp3?updatedAt=1797391859783",
+        cover: "images/get-away-cover.jpg"
+      }
+    ],
+    volume: 0.4,
+    loop: true,
+    autoplay: true
+  },
+
+  discordName: "xCh4rL0ttEx",
+  discordCopy: "xcharl0ttex",
+  discordUrl: "https://discord.com/users/1301679891724501004",
+  /* used for live Discord status (Lanyard), join discord.gg/lanyard to turn it on */
+  discordId: "1301679891724501004",
+
+  /* links, an empty url shows as coming soon */
+  links: [
+    { label: "Discord Profile",           url: "https://discord.com/users/1301679891724501004" },
+    { label: "Sentinel-Database", url: "https://sentinel-database.org/" },
+    { label: "GitHub Profile",            url: "https://github.com/xCh4rL0ttEx" }
+  ],
+
+  /* weekly schedule for the status, days are 0 Sun to 6 Sat, missing days are days off */
+  schedule: {
+    work: {
+      1: ["08:00", "18:00"],
+      2: ["08:00", "18:00"],
+      3: ["08:00", "16:00"],
+      4: ["08:00", "18:00"],
+      5: ["08:00", "18:00"],
+      6: ["08:00", "14:00"]
+    },
+    wakeBeforeWork: 60,
+    wakeDayOff: "10:00",
+    windDown: "02:00",
+    sleep: "02:27"
+  },
+
+  /* status lines for each part of the day */
+  nowStates: {
+    waking: { label: "Waking up", lines: [
+      "Just woken up, don’t talk to me yet",
+      "Running on about four hours of sleep",
+      "Energy drink number one",
+      "Eyeliner first, everything else later",
+      "Getting ready for work"
+    ]},
+    work: { label: "At work", lines: [
+      "At work, replies will be slow",
+      "Clocked in, Discord on mute",
+      "Busy at Excalibur-Enterprises",
+      "Working, I’ll check messages on my break",
+      "Counting down to home time"
+    ]},
+    free: { label: "Home", lines: [
+      "Online, probably coding something",
+      "Watching Discord DMs and server chats",
+      "Back on the scripts",
+      "Gaming, single player obviously",
+      "Listening to some ethereal tunes",
+      "Trying to touch grass (not really)"
+    ]},
+    dayoff: { label: "Day off", lines: [
+      "Day off, doing absolutely nothing",
+      "Day off, so probably coding anyway",
+      "Out in the WRX",
+      "Gaming most of the day",
+      "Finally catching up on Discord"
+    ]},
+    late: { label: "Still up", lines: [
+      "Still up, obviously",
+      "Insomnia says hi",
+      "Midnight scripting session",
+      "Headphones on, lights off",
+      "One more fix and then bed (lie)"
+    ]},
+    winding: { label: "Should be asleep", lines: [
+      "Trying to sleep",
+      "Lying in bed scrolling",
+      "Brain won’t switch off",
+      "Meant to be asleep by now"
+    ]},
+    sleeping: { label: "Asleep", lines: [
+      "Asleep, finally",
+      "Asleep (for once)",
+      "Getting what little sleep I get"
+    ]},
+    /* used instead of Asleep while Discord is online, idle or do not disturb */
+    awakeAtNight: { label: "Still awake", lines: [
+      "Supposed to be asleep, clearly not",
+      "Can’t sleep, so I’m on Discord",
+      "Sleep schedule? Never heard of it",
+      "Still up, send help (or energy drinks)"
+    ]}
+  },
+
+  statusSeconds: 15,
+
+  /* copy protection, add your domain to allowedHosts (e.g. "mysite.com") to block copies hosted elsewhere, leave empty to turn that part off */
+  protect: {
+    blockShortcuts: true,
+    copyCredit: true,
+    allowedHosts: []
+  },
+
+  timeZone: "Europe/London",
+  timeLabel: "My time (UK)",
+
+  weather: {
+    city: "Sheffield",
+    country: "GB",
+    units: "celsius",
+    cacheMinutes: 30,
+    fallbackTemp: "7°C",
+    fallbackLine: "Clear tonight"
+  },
+
+  labels: {
+    copied: "Discord username copied",
+    failed: "Couldn’t copy, press Ctrl+C",
+    blocked: "Sorry, that’s turned off on this site"
+  },
+
+  sections: {
+    about:    { title: "About",            sub: "" },
+    games:    { title: "Games",            sub: "" },
+    projects: { title: "Projects",         sub: "" },
+    vehicle:  { title: "My Vehicle",       sub: "" },
+    neuro:    { title: "Neurodivergence",  sub: "" },
+    past:     { title: "Past Life",        sub: "" },
+    privacy:  { title: "Privacy Policy",   sub: "" },
+    terms:    { title: "Terms of Use",     sub: "" }
+  },
+
+  about: [
+    "Hey, I’m xCh4rL0ttEx. MCBE script developer, CEO of Sentinel Systems and a gamer girl with black eyeliner, big headphones and an energy drink never far away.",
+    "I write scripts for Minecraft Bedrock and build tools that keep servers safer. I co-own and run Sentinel-Database with a small team of devs.",
+    "Most of that is Script API systems and add-ons, plus the tools behind Sentinel-Database, which logs, verifies and archives player behaviour across servers so repeat offenders can’t just hop to the next one.",
+    "Outside of Minecraft I run Sentinel Systems as founder and CEO, and I have a day job at Excalibur-Enterprises, the place that gave me a chance when nobody else would.",
+    "I’m AuDHD, so when something grabs me it really grabs me. Right now that’s code, a fully rebuilt 2007 WRX running on E85, and the same few songs on loop through big headphones.",
+    "When I’m not coding I’m gaming. Single Player games only for me, not really into multi-player games to be honest with you all."
+  ],
+
+  /* quick facts */
+  facts: [
+    { label: "Based in",    value: "Sheffield, UK" },
+    { label: "Role",        value: "CEO, Sentinel Systems" },
+    { label: "Co-owner",    value: "Sentinel-Database" },
+    { label: "Day job",     value: "Excalibur-Enterprises" },
+    { label: "Drives",      value: "2007 Subaru Impreza WRX" },
+    { label: "Fuelled by",  value: "Energy drinks" },
+    { label: "Games",       value: "Single player mostly" },
+    { label: "Brain",       value: "Full AuDHD" }
+  ],
+
+  games: [
+    { name: "Minecraft",     tag: "Sandbox",  year: "2011", by: "Mojang Studios",
+      about: "Open world sandbox about building, mining and surviving in a world made of blocks.",
+      desc: "Six farms started, none finished, energy drink empty, sun’s up, build’s still “almost done.”" },
+    { name: "Fallout 4",     tag: "RPG",      year: "2015", by: "Bethesda Game Studios",
+      about: "Post-apocalyptic RPG set in the ruins of Boston, with settlement building and crafting.",
+      desc: "Went to do the main quest, got distracted by a lamp, rebuilt the whole settlement instead. Quest log still empty." },
+    { name: "Skyrim",        tag: "RPG",      year: "2011", by: "Bethesda Game Studios",
+      about: "Open world fantasy RPG in the frozen province of Skyrim, full of dragons, guilds and dungeons.",
+      desc: "Made a new character to actually do the main quest, picked flowers for four hours, abandoned it, made another one." },
+    { name: "Mirror’s Edge Catalyst", tag: "Parkour",  year: "2016", by: "DICE",
+      about: "Open world parkour game, free-running across the glass towers of the City of Glass as Faith.",
+      desc: "Tabbed out mid-run, forgot the route, restarted twice, then couldn’t decide if it was a speedrun or just vibes." },
+    { name: "Dying Light 2",   tag: "Survival", year: "2022", by: "Techland",
+      about: "Open world zombie survival with parkour across a decaying city, where the nights turn deadly.",
+      desc: "Tabbed out during a night run, came back to a volatile on her face, screamed, headphones still on, doing it again." },
+    { name: "The Witcher 3",   tag: "RPG",      year: "2015", by: "CD Projekt Red",
+      about: "Open world dark fantasy RPG following Geralt of Rivia, monster hunter, on the hunt for Ciri.",
+      desc: "Came for Gwent, forgot there was a plot, forty side quests open, romanced everyone, still hasn’t met Ciri." }
+  ],
+
+  projects: [
+    { name: "Sentinel-Database", badge: "Live service", lang: "MCBE / Web", wide: true, url: "https://sentinel-database.org/", button: "Open Sentinel-Database",
+      desc: "An automated Minecraft behaviour reporting and archival system. It logs, verifies and archives player behaviour across servers, tracks repeat offenders and shares intelligence with partner security networks. Owned and operated by Sentinel Systems and run with a small team of devs.",
+      /* features */
+      features: [
+        { title: "Reporting", items: ["Minecraft reports", "Discord reports", "Report archives", "Evidence media"] },
+        { title: "Tracking",  items: ["Hacker stats", "Flagged players", "Escalations", "Suspicious keywords"] },
+        { title: "Lookups",   items: ["XUID", "Minecraft UUID", "Discord ID"] },
+        { title: "Sharing",   items: ["Partner networks", "Shared reports", "Shared news"] },
+        { title: "Admin",     items: ["Admin hub", "Sentinel AI", "Discord bot"] }
+      ] },
+    { name: "Sentinel Systems", badge: "Company", lang: "Founder", desc: "Founder and CEO. Sentinel Systems owns and operates the Sentinel-Database Website.", url: "https://sentinel-database.org/", button: "Visit Sentinel-Database" },
+    { name: "MCBE Scripting",   badge: "Scripting", lang: "Script API", desc: "Script developer for Minecraft Bedrock Edition.", url: "" }
+  ],
+
+  /* skills */
+  skills: [
+    { title: "Languages",         items: ["C++", "Python", "Java", "C#", "Lua", "Rust", "JavaScript", "TypeScript"] },
+    { title: "Minecraft Bedrock", items: ["Script API", "Behaviour packs", "Resource packs", "JSON UI", "Custom entities & items", "Moderation tools"] },
+    { title: "Web",               items: ["HTML", "CSS", "JavaScript", "REST APIs", "Discord webhooks"] },
+    { title: "Tools",             items: ["Git & GitHub", "VS Code", "Bedrock Dedicated Server"] },
+    { title: "Off the keyboard",  items: ["Car building", "Engine & turbo upgrades", "Gaming"] }
+  ],
+
+  vehicle: {
+    heading: "2007 Subaru Impreza WRX",
+    subtitle: "Grey / Silver • E85 • Built, not bought",
+    /* photos: { src: "url", alt: "text" } */
+    power: "", torque: "",
+    photos: [],
+    stats: [
+      { label: "Fuel",    value: "E85" },
+      { label: "Turbo",   value: "Garrett G35-900" },
+      { label: "ECU",     value: "Haltech" },
+      { label: "Gearbox", value: "STI 6-speed" },
+      { label: "Brakes",  value: "STI Brembo" },
+      { label: "Tune",    value: "Pro dyno" }
+    ],
+    blurb: "Bought it stock, then did what any sensible person with ADHD and a bank card does and rebuilt the entire thing. It’s loud, it’s on E85, it’s on a Haltech, and it makes a noise that genuinely scares small dogs. I love it.",
+    groups: [
+      { title: "Engine Internals", items: ["Forged Manley pistons and rods", "ARP head studs", "Ferrea valve springs"] },
+      { title: "Cooling & Lubrication", items: ["Oil cooler and baffled sump", "Bigger radiator"] },
+      { title: "Turbo & Intake", items: ["Garrett G35-900 turbo", "Tial external wastegate", "Aftermarket exhaust manifold", "Process West front-mount intercooler", "Upgraded intake manifold"] },
+      { title: "Exhaust", items: ["3\" to 3.5\" turbo-back exhaust"] },
+      { title: "Fuel & Electronics", items: ["E85 fuel", "Injector Dynamics 2000cc+ injectors", "Twin Walbro fuel pumps", "Upgraded fuel rails and lines", "Haltech standalone ECU", "Professional dyno tune"] },
+      { title: "Drivetrain", items: ["STI 6-speed gearbox", "ACT heavy-duty clutch and flywheel", "Upgraded axles", "Cusco LSDs (front and rear)"] },
+      { title: "Brakes & Suspension", items: ["STI Brembo big brake kit", "Coilovers"] },
+      { title: "Wheels & Tyres", items: ["Wide wheels and tyres"] }
+    ]
+  },
+
+  /* privacy and terms, lines starting with "- " become bullet points */
+  legalUpdated: "16 December 2026",
+  privacy: [
+    { h: "The short version", p: [
+      "This is a personal website. There are no accounts, no sign-ups, no adverts, no analytics and no tracking cookies. The only time I receive anything about you is if you choose to message me."
+    ]},
+    { h: "What gets saved on your device", p: [
+      "A few small settings are saved in your own browser (local storage) so the site remembers them next time. They never leave your device and I can’t see them:",
+      "- A copy of the Sheffield weather and its map location, kept for 30 minutes so the weather tile loads faster",
+      "- Whether the background music is on or off, and its volume",
+      "You can clear these at any time by clearing this site’s data in your browser settings."
+    ]},
+    { h: "Other services the site loads from", p: [
+      "To work, your browser fetches a few things from other companies. Like any website, they receive your IP address and basic browser details when that happens, and they handle it under their own privacy policies:",
+      "- Google Fonts, for the fonts",
+      "- ImageKit, which hosts the profile picture and icons",
+      "- Open-Meteo, for the Sheffield weather (only Sheffield is looked up, never your location)",
+      "- Lanyard, which shows my live Discord status",
+      "- GitHub Pages, which hosts this site",
+      "Links to Discord, Sentinel-Database and other sites take you to those sites, and their own policies apply there."
+    ]},
+    { h: "Your rights", p: [
+      "Apart from messages you choose to send me, I don’t collect or store any personal information about visitors. You can ask for a message you’ve sent to be deleted at any time. If you have any questions about privacy, message me on Discord."
+    ]},
+    { h: "Changes", p: [
+      "If anything here changes, this page will be updated and the date at the top will change with it."
+    ]}
+  ],
+  terms: [
+    { h: "Using this site", p: [
+      "This is my personal website. By using it you agree to these terms. If you don’t agree, please don’t use the site."
+    ]},
+    { h: "My content", p: [
+      "The writing, layout and images on this site are mine unless stated otherwise. You’re welcome to link to any page, but please don’t copy, reupload or pass off my content, profile picture or projects as your own without asking first."
+    ]},
+    { h: "Projects and other sites", p: [
+      "Sentinel-Database, Sentinel Systems and any other projects linked from here have their own rules and terms, which apply when you use them. I’m not responsible for the content or availability of external sites."
+    ]},
+    { h: "No guarantees", p: [
+      "The site is provided as it is. I try to keep everything accurate and working, but the time, weather, Discord status and other details may sometimes be wrong, late or unavailable."
+    ]},
+    { h: "Changes", p: [
+      "I may update these terms now and then. The date at the top shows when they last changed. Questions? Message me on Discord."
+    ]}
+  ],
+
+  neuroTitle: "Neurodivergence",
+  neuro: [
+    "I’m AuDHD, autism and ADHD, sharing the same head and constantly arguing about it. The hyperfixations are the loudest part. When something grabs me it grabs me fully, and suddenly it’s four in the morning and I’ve rebuilt the same script six times and it’s still not right.",
+    "The hardest part isn’t the hyperfocus, though. It’s people. When I talk to someone and I click with them, I latch on. It’s not a conscious thing, it just happens. We talk every day for weeks, months, and they become part of the routine. A person I check in with. A constant.",
+    "And then one day they don’t reply. Then a few days pass. Then weeks. No argument, no explanation, just silence. That’s the part that breaks me. I don’t get a reason, so my brain writes a hundred of them, and none of them are kind.",
+    "I spiral. Every time. It doesn’t matter how many times it’s happened before, the same drop happens, into the same pit. I lose interest in everything, I go quiet, I stop eating properly, and I convince myself I did something wrong that I can’t remember doing. It can take weeks to come back out of it.",
+    "The thing I want people to understand is that I don’t do it on purpose. I’m not clingy because I’m needy, I’m clingy because attachment is either zero or one hundred for me and there is no in-between. If you become a person I trust, you become a permanent fixture. So when a fixture disappears without a word, it doesn’t just sting. It destabilises me."
+  ],
+
+  pastTitle: "Past life",
+  past: [
+    "My childhood was not calm. I was a chaotic kid in a chaotic house, and by the time I was a teenager I’d already decided the rules didn’t apply to me. I was in and out of trouble constantly, fights at school, fights outside of it, people around me who thought I was fun to be around for exactly that reason.",
+    "It escalated. I’m not going to pretend it didn’t. By the time it caught up with me properly I had a criminal record that is not small, and I’m not going to dress it up as a phase.",
+    "The record is what it is. It includes Assault, Battery, Class A drugs with intent to use, Class A drugs with intent to distribute, and Carrying an illegal weapon. I own every one of them. I was not a victim of circumstance, I made choices, and I made bad ones.",
+    "The record followed me for years. It cost me jobs, several. You get to the final interview, they run the check, and you watch the energy in the room change. I got very good at hearing a no before it was said out loud.",
+    "The thing that finally gave me a way out was a person, not a system. Excalibur-Enterprises gave me a chance when nobody else would, and the reason is simple: the founder is one of my oldest friends. We’ve known each other twelve, thirteen years. They knew exactly who I was before the record, because they were there for most of it.",
+    "I’m not going to say I fixed everything. I didn’t. I still have a record, I still have the history, and I still carry it. But I have a job I care about, a team that trusts me, and a reason to get up that isn’t just “because I have to.” That’s more than a lot of people get, and I know it."
+  ]
+};
