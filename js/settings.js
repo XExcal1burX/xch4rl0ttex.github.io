@@ -23,6 +23,11 @@ window.SITE = {
         title: "Raingen - Get Away (Slowed)",
         url: "https://ik.imagekit.io/sentineldb/audio-media/Raingen%20-%20Get%20Away%20(Slowed).mp3?updatedAt=1797391859783",
         cover: "images/get-away-cover.jpg"
+      },
+      {
+        title: "Alice In Chains - Nutshell",
+        url: "https://ik.imagekit.io/sentineldb/audio-media/Alice%20In%20Chains%20-%20Nutshell.mp3?updatedAt=1797443998568",
+        cover: "images/nutshell-cover.jpg"
       }
     ],
     volume: 0.4,
